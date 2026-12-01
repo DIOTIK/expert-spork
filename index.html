@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qui Veut Gagner Des Millions ?</title>
+<link rel="stylesheet" href="ind.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- CONNEXION / CREER COMPTE -->
+  <div id="authPage">
+    <div class="logo">💰</div>
+    <h1>VIENS BATTRE<br>MON RECCORDS</h1>
+    <div class="auth-box">
+      <h2 id="authTitle">🔐 Se connecter</h2>
+      <input id="authPseudo" placeholder="Ton pseudo">
+      <input id="authPass" type="password" placeholder="Mot de passe">
+      <input id="authPass2" type="password" placeholder="Confirmer mot de passe" class="hidden">
+      <p id="authError"></p>
+      <button class="btn-big" id="authBtn" onclick="handleAuth()">SE CONNECTER</button>
+      <p><a href="#" onclick="toggleAuth(event)">Pas de compte ? Créer un compte</a></p>
+      <p class="small">Ton compte est sauvegardé dans ton téléphone.<br>Personne d'autre ne peut utiliser ton pseudo sans ton mot de passe.</p>
+    </div>
+  </div>
+
+  <!-- ACCUEIL -->
+  <div id="home" class="hidden">
+    <div class="top-bar">
+      <span id="welcomeUser"></span>
+      <button class="btn-red small-btn" onclick="logout()">Déconnexion</button>
+    </div>
+    <div class="logo">💰</div>
+    <h1>JOUE ET GAGNE<br>JUSQU'À UN MILLION</h1>
+    <p>15 questions - Jusqu'à <b class="gold">1.000.000 FCFA</b></p>
+    <p>Joueur 1  : <b id="mainPlayerName" class="gold"></b></p>
+    <div id="playersInput">
+      <input id="p2" placeholder="Nom Joueur 2" class="hidden">
+      <input id="p3" placeholder="Nom Joueur 3" class="hidden">
+      <input id="p4" placeholder="Nom Joueur 4" class="hidden">
+    </div>
+    <p>Choisis le nombre de joueurs :</p>
+    <button onclick="selectPlayers(1)">1 JOUEUR</button>
+    <button class="btn-blue" onclick="selectPlayers(2)">2 JOUEURS</button>
+    <button class="btn-purple" onclick="selectPlayers(3)">3 JOUEURS</button>
+    <button class="btn-orange" onclick="selectPlayers(4)">4 JOUEURS</button>
+    <br><br>
+    <button class="btn-big" onclick="startGame()">▶ COMMENCER</button>
+    <button class="btn-green" onclick="showScores()">🏆 CLASSEMENT</button>
+    <button class="btn-blue" onclick="showMyScores()">👤 Mes scores</button>
+    <p class="small">Jokers : 50:50 • Appel à un ami • Avis du public<br>Changer de question = <b>-5000 FCFA</b><br>Paliers de sécurité : 50.000 et 500.000</p>
+    <label><input type="checkbox" id="musicToggle" checked> 🎵 Musique / Sons activés</label>
+  </div>
+
+  <!-- CLASSEMENT -->
+  <div id="scoresPage" class="hidden">
+    <h2 id="scoresTitle">🏆 Classement Général</h2>
+    <div id="scoresList"></div>
+    <button onclick="goHome()">⬅ Retour</button>
+    <button class="btn-red" onclick="clearScores()">Effacer</button>
+  </div>
+
+  <!-- JEU -->
+  <div id="game" class="hidden">
+    <div id="scoreboard"></div>
+    <div id="playerTurn"></div>
+    <div class="timer" id="timer">30</div>
+    <div class="jokers">
+      <button class="joker" id="joker5050" onclick="use5050()">50:50</button>
+      <button class="joker" id="jokerCall" onclick="useCall()">📞 Appel à un ami</button>
+      <button class="joker" id="jokerPublic" onclick="usePublic()">👥 Avis du public</button>
+      <button class="joker joker-pay" id="jokerSwitch" onclick="useSwitch()">🔄 Changer (-5000)</button>
+      <button class="joker joker-stop" onclick="abandon()">🏳️ Abandonner</button>
+    </div>
+    <div id="jokerResult"></div>
+    <div class="layout">
+      <div class="main">
+        <div class="question-box" id="questionText"></div>
+        <div class="answers" id="answersBox"></div>
+        <p id="message"></p>
+      </div>
+      <div class="ladder" id="ladder"></div>
+    </div>
+  </div>
+
+  <!-- FIN -->
+  <div id="end" class="hidden">
+    <div style="font-size:60px">🎉</div>
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <div id="finalRanking"></div>
+    <button onclick="goHome()">🔁 Rejouer</button>
+    <button class="btn-blue" onclick="showScores()">🏆 Voir classement</button>
+  </div>
+
+</div>
+<audio id="musicConnexion" src="musique-connexion.mp3" loop></audio>
+<audio id="musicAccueil" src="musique-accueil.mp3" loop></audio>
+<audio id="musicJeu" src="musique-jeu.mp3" loop></audio>
+<audio id="musicVictoire" src="musique-victoire.mp3"></audio>
+<audio id="musicPerdu" src="musique-perdu.mp3"></audio>
+<script src="index.js"></script>
+</body>
+</html>
